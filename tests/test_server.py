@@ -45,8 +45,8 @@ class RawClient:
     async def close(self):
         self.writer.close()
         try:
-            await self.writer.wait_closed()
-        except ConnectionError:
+            await asyncio.wait_for(self.writer.wait_closed(), timeout=2.0)
+        except (ConnectionError, asyncio.TimeoutError):
             pass
 
 
