@@ -160,14 +160,20 @@ class GravityServer:
             if conn.task is not None and not conn.task.done():
                 conn.task.cancel()
         if connections:
-            await asyncio.gather(
-                *(c.task for c in connections if c.task is not None),
-                return_exceptions=True,
-            )
+            try:
+                await asyncio.wait_for(asyncio.gather(
+                    *(c.task for c in connections if c.task is not None),
+                    return_exceptions=True,
+                ), timeout=2.0)
+            except asyncio.TimeoutError:
+                pass  # bounded shutdown: never hang stop() (seen on 3.10 CI)
         self._connections.clear()
         if self._server is not None:
             self._server.close()
-            await self._server.wait_closed()
+            try:
+                await asyncio.wait_for(self._server.wait_closed(), timeout=2.0)
+            except asyncio.TimeoutError:
+                pass
             self._server = None
         self._loop = None
 
