@@ -188,10 +188,9 @@ class GravityServer:
 
     async def _tick_loop(self) -> None:
         while True:
-            try:
-                await asyncio.wait_for(self._wake.wait(), self.tick_interval)
-            except asyncio.TimeoutError:
-                pass
+            # Plain sleep poll: wait_for(Event.wait()) can deadlock on
+            # Python 3.10 when timeout races with set() (observed in CI).
+            await asyncio.sleep(self.tick_interval)
             self._wake.clear()
             await self._evaluate_all()
 
