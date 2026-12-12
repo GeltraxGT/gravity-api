@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity API — intent orbits demo (simulation)</title>
+<meta name="description" content="Interactive simulation of the Gravity API intent protocol: topics as centres, intents as orbits, updates only when worth it.">
+<link rel="stylesheet" href="gravity.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>Gravity API</h1>
+  <p class="tagline">Declare intent + a freshness budget. The server gravity-pulls
+  updates only when they are worth it — no polling, no wasteful pushes.</p>
+  <p class="sim-badge" id="simulation-label">Simulation — simulated data in your
+  browser, not connected to a live Gravity server.</p>
+</header>
+
+<main>
+  <section aria-labelledby="demo-heading">
+    <h2 id="demo-heading">Intent orbits</h2>
+    <p>Each glowing centre is a <strong>topic</strong> whose value drifts over time.
+    Each orbiting dot is a client <strong>intent</strong> on that topic. Orbit radius
+    and speed reflect the budget below: a tighter budget (higher rate, smaller
+    minimum change, shorter staleness) pulls the intent into a closer, faster orbit.
+    A flash and a pulse travelling inward mean an update message was sent.</p>
+
+    <div id="loading" role="status" aria-live="polite">
+      <p>Loading simulation…</p>
+    </div>
+
+    <div id="stage-wrap" hidden>
+      <canvas id="stage" width="960" height="540" tabindex="0" role="img"
+        aria-label="Animated diagram: three topics with client intents orbiting them. Use the controls below to change the freshness budget; message counters update live."></canvas>
+    </div>
+
+    <div class="controls" aria-labelledby="controls-heading">
+      <h3 id="controls-heading">Freshness budget (applies to every intent)</h3>
+
+      <div class="control">
+        <label for="max-rate">max_rate_per_min — max messages per minute:
+          <output id="max-rate-value" for="max-rate">30</output></label>
+        <input type="range" id="max-rate" min="2" max="240" step="1" value="30"
+          aria-describedby="max-rate-help">
+        <p class="help" id="max-rate-help">Rate cap per intent. Bursts past the cap are coalesced into one latest-value message.</p>
+      </div>
+
+      <div class="control">
+        <label for="min-change">min_change_pct — minimum change worth reporting (%):
+          <output id="min-change-value" for="min-change">0.50</output></label>
+        <input type="range" id="min-change" min="0" max="5" step="0.05" value="0.5"
+          aria-describedby="min-change-help">
+        <p class="help" id="min-change-help">Smaller moves than this are not sent. 0 means any change counts.</p>
+      </div>
+
+      <div class="control">
+        <label for="max-staleness">max_staleness_s — max staleness (seconds):
+          <output id="max-staleness-value" for="max-staleness">10</output></label>
+        <input type="range" id="max-staleness" min="1" max="30" step="0.5" value="10"
+          aria-describedby="max-staleness-help">
+        <p class="help" id="max-staleness-help">Even if the value barely moves, a refresh is due once your copy is this old.</p>
+      </div>
+
+      <div class="buttons">
+        <button type="button" id="pause-button" aria-pressed="false">Pause simulation</button>
+        <button type="button" id="reset-button">Reset counters</button>
+        <button type="button" id="burst-button">Inject a burst</button>
+      </div>
+    </div>
+
+    <section aria-labelledby="counters-heading">
+      <h3 id="counters-heading">Live message counters</h3>
+      <p>Same simulated data, three strategies. Polling asks every second per topic;
+      naive push sends every tick; gravity sends only what the budget allows.
+      Elapsed simulated time: <output id="elapsed">0.0</output> s.</p>
+      <table id="counters">
+        <caption>Messages sent so far, by strategy</caption>
+        <thead>
+          <tr><th scope="col">Strategy</th><th scope="col">Messages</th><th scope="col">Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Gravity (your budget)</th>
+            <td><output id="count-gravity">0</output></td>
+            <td id="gravity-notes">initial / change / staleness / budget reasons counted below</td>
+          </tr>
+          <tr>
+            <th scope="row">Polling (1 s per topic)</th>
+            <td><output id="count-polling">0</output></td>
+            <td>requests, whether or not anything changed</td>
+          </tr>
+          <tr>
+            <th scope="row">Naive push (every tick)</th>
+            <td><output id="count-push">0</output></td>
+            <td>every simulated data tick, however small</td>
+          </tr>
+        </tbody>
+      </table>
+      <p id="reason-counts" aria-live="off">
+        Gravity reasons —
+        initial: <output id="count-initial">0</output>,
+        change: <output id="count-change">0</output>,
+        staleness: <output id="count-staleness">0</output>,
+        budget (coalesced): <output id="count-budget">0</output>.
+        <span id="savings"></span>
+      </p>
+    </section>
+
+    <section aria-labelledby="topics-heading">
+      <h3 id="topics-heading">Topics</h3>
+      <ul id="topic-list"></ul>
+    </section>
+
+    <section aria-labelledby="how-heading">
+      <h3 id="how-heading">How the decision works</h3>
+      <p>On each tick the simulated scheduler computes
+      <code>change_pct = |value − last_sent| / max(|last_sent|, 1e-9) × 100</code> and
+      <code>gravity = max(change_pct / min_change_pct, age / max_staleness_s)</code>.
+      An update is due when the change or the age crosses its threshold, and is sent
+      only if the rate budget (<code>60 / max_rate_per_min</code> seconds since the last
+      send) allows; otherwise it is coalesced and the latest value goes out, once,
+      when the budget opens. Full details in <a href="../SPEC.md">SPEC.md</a>.</p>
+      <p class="honest">Honest limits: this is a simulation with toy random-walk data.
+      The real protocol is numeric topics on a single server, with no auth or TLS in
+      v1 — see “Honest Limits” in the spec.</p>
+    </section>
+  </section>
+</main>
+
+<footer>
+  <p>Gravity API — experimental intent protocol. MIT licensed.
+  Specification: <a href="../SPEC.md">SPEC.md</a> (RFC-style; not an IETF document).</p>
+</footer>
+
+<script src="gravity.js"></script>
+</body>
+</html>
