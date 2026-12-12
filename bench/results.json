@@ -1,0 +1,542 @@
+{
+  "duration_s": 300.0,
+  "notes": "messages/bytes count total wire traffic (polling includes its request, push/gravity include one declare); error is the client's known value vs true value sampled every tick.",
+  "seed": 20261212,
+  "tick_s": 0.1,
+  "topic": "bench.topic",
+  "workloads": {
+    "bursty": {
+      "strategies": [
+        {
+          "bytes": 42830,
+          "kind": "polling",
+          "max_abs_error": 3.096624,
+          "max_pct_error": 3.12274,
+          "mean_abs_error": 0.141548,
+          "mean_pct_error": 0.139112,
+          "messages": 602,
+          "name": "poll-1s",
+          "params": {
+            "interval_s": 1.0
+          },
+          "reasons": {
+            "poll": 301
+          },
+          "updates": 301
+        },
+        {
+          "bytes": 8676,
+          "kind": "polling",
+          "max_abs_error": 5.363236,
+          "max_pct_error": 5.484794,
+          "mean_abs_error": 0.335409,
+          "mean_pct_error": 0.32995,
+          "messages": 122,
+          "name": "poll-5s",
+          "params": {
+            "interval_s": 5.0
+          },
+          "reasons": {
+            "poll": 61
+          },
+          "updates": 61
+        },
+        {
+          "bytes": 4408,
+          "kind": "polling",
+          "max_abs_error": 4.131807,
+          "max_pct_error": 4.179001,
+          "mean_abs_error": 0.379686,
+          "mean_pct_error": 0.373036,
+          "messages": 62,
+          "name": "poll-10s",
+          "params": {
+            "interval_s": 10.0
+          },
+          "reasons": {
+            "poll": 31
+          },
+          "updates": 31
+        },
+        {
+          "bytes": 1559,
+          "kind": "polling",
+          "max_abs_error": 5.009976,
+          "max_pct_error": 4.858632,
+          "mean_abs_error": 0.806714,
+          "mean_pct_error": 0.789729,
+          "messages": 22,
+          "name": "poll-30s",
+          "params": {
+            "interval_s": 30.0
+          },
+          "reasons": {
+            "poll": 11
+          },
+          "updates": 11
+        },
+        {
+          "bytes": 319072,
+          "kind": "push",
+          "max_abs_error": 0.0,
+          "max_pct_error": 0.0,
+          "mean_abs_error": 0.0,
+          "mean_pct_error": 0.0,
+          "messages": 3002,
+          "name": "naive-push",
+          "params": {},
+          "reasons": {
+            "change": 3000,
+            "initial": 1
+          },
+          "updates": 3001
+        },
+        {
+          "bytes": 12831,
+          "kind": "gravity",
+          "max_abs_error": 2.69248,
+          "max_pct_error": 2.800745,
+          "mean_abs_error": 0.150575,
+          "mean_pct_error": 0.148054,
+          "messages": 110,
+          "name": "gravity-tight",
+          "params": {
+            "max_rate_per_min": 60.0,
+            "max_staleness_s": 5.0,
+            "min_change_pct": 0.1,
+            "priority": 1.0
+          },
+          "reasons": {
+            "budget": 54,
+            "change": 9,
+            "initial": 1,
+            "staleness": 45
+          },
+          "updates": 109
+        },
+        {
+          "bytes": 3734,
+          "kind": "gravity",
+          "max_abs_error": 5.363236,
+          "max_pct_error": 5.484794,
+          "mean_abs_error": 0.349649,
+          "mean_pct_error": 0.34378,
+          "messages": 31,
+          "name": "gravity-balanced",
+          "params": {
+            "max_rate_per_min": 12.0,
+            "max_staleness_s": 15.0,
+            "min_change_pct": 0.5,
+            "priority": 1.0
+          },
+          "reasons": {
+            "budget": 14,
+            "change": 2,
+            "initial": 1,
+            "staleness": 13
+          },
+          "updates": 30
+        },
+        {
+          "bytes": 1908,
+          "kind": "gravity",
+          "max_abs_error": 6.86852,
+          "max_pct_error": 6.661033,
+          "mean_abs_error": 0.675111,
+          "mean_pct_error": 0.653634,
+          "messages": 16,
+          "name": "gravity-frugal",
+          "params": {
+            "max_rate_per_min": 4.0,
+            "max_staleness_s": 30.0,
+            "min_change_pct": 1.0,
+            "priority": 1.0
+          },
+          "reasons": {
+            "budget": 7,
+            "change": 2,
+            "initial": 1,
+            "staleness": 5
+          },
+          "updates": 15
+        },
+        {
+          "bytes": 865,
+          "kind": "gravity",
+          "max_abs_error": 5.009976,
+          "max_pct_error": 4.858632,
+          "mean_abs_error": 1.724428,
+          "mean_pct_error": 1.685999,
+          "messages": 7,
+          "name": "gravity-minimal",
+          "params": {
+            "max_rate_per_min": 1.0,
+            "max_staleness_s": 60.0,
+            "min_change_pct": 2.0,
+            "priority": 1.0
+          },
+          "reasons": {
+            "budget": 1,
+            "initial": 1,
+            "staleness": 4
+          },
+          "updates": 6
+        }
+      ]
+    },
+    "random-walk": {
+      "strategies": [
+        {
+          "bytes": 42780,
+          "kind": "polling",
+          "max_abs_error": 0.734334,
+          "max_pct_error": 0.742565,
+          "mean_abs_error": 0.121316,
+          "mean_pct_error": 0.120487,
+          "messages": 602,
+          "name": "poll-1s",
+          "params": {
+            "interval_s": 1.0
+          },
+          "reasons": {
+            "poll": 301
+          },
+          "updates": 301
+        },
+        {
+          "bytes": 8668,
+          "kind": "polling",
+          "max_abs_error": 1.585701,
+          "max_pct_error": 1.58247,
+          "mean_abs_error": 0.281271,
+          "mean_pct_error": 0.279324,
+          "messages": 122,
+          "name": "poll-5s",
+          "params": {
+            "interval_s": 5.0
+          },
+          "reasons": {
+            "poll": 61
+          },
+          "updates": 61
+        },
+        {
+          "bytes": 4405,
+          "kind": "polling",
+          "max_abs_error": 1.789107,
+          "max_pct_error": 1.71748,
+          "mean_abs_error": 0.397335,
+          "mean_pct_error": 0.393839,
+          "messages": 62,
+          "name": "poll-10s",
+          "params": {
+            "interval_s": 10.0
+          },
+          "reasons": {
+            "poll": 31
+          },
+          "updates": 31
+        },
+        {
+          "bytes": 1559,
+          "kind": "polling",
+          "max_abs_error": 2.76031,
+          "max_pct_error": 2.766115,
+          "mean_abs_error": 0.656638,
+          "mean_pct_error": 0.651031,
+          "messages": 22,
+          "name": "poll-30s",
+          "params": {
+            "interval_s": 30.0
+          },
+          "reasons": {
+            "poll": 11
+          },
+          "updates": 11
+        },
+        {
+          "bytes": 318562,
+          "kind": "push",
+          "max_abs_error": 0.0,
+          "max_pct_error": 0.0,
+          "mean_abs_error": 0.0,
+          "mean_pct_error": 0.0,
+          "messages": 3002,
+          "name": "naive-push",
+          "params": {},
+          "reasons": {
+            "change": 3000,
+            "initial": 1
+          },
+          "updates": 3001
+        },
+        {
+          "bytes": 31693,
+          "kind": "gravity",
+          "max_abs_error": 0.635104,
+          "max_pct_error": 0.642222,
+          "mean_abs_error": 0.112615,
+          "mean_pct_error": 0.111766,
+          "messages": 275,
+          "name": "gravity-tight",
+          "params": {
+            "max_rate_per_min": 60.0,
+            "max_staleness_s": 5.0,
+            "min_change_pct": 0.1,
+            "priority": 1.0
+          },
+          "reasons": {
+            "budget": 173,
+            "change": 100,
+            "initial": 1
+          },
+          "updates": 274
+        },
+        {
+          "bytes": 5007,
+          "kind": "gravity",
+          "max_abs_error": 0.991482,
+          "max_pct_error": 0.956511,
+          "mean_abs_error": 0.257276,
+          "mean_pct_error": 0.255168,
+          "messages": 42,
+          "name": "gravity-balanced",
+          "params": {
+            "max_rate_per_min": 12.0,
+            "max_staleness_s": 15.0,
+            "min_change_pct": 0.5,
+            "priority": 1.0
+          },
+          "reasons": {
+            "budget": 8,
+            "change": 30,
+            "initial": 1,
+            "staleness": 2
+          },
+          "updates": 41
+        },
+        {
+          "bytes": 1788,
+          "kind": "gravity",
+          "max_abs_error": 1.899201,
+          "max_pct_error": 1.8966,
+          "mean_abs_error": 0.370051,
+          "mean_pct_error": 0.366665,
+          "messages": 15,
+          "name": "gravity-frugal",
+          "params": {
+            "max_rate_per_min": 4.0,
+            "max_staleness_s": 30.0,
+            "min_change_pct": 1.0,
+            "priority": 1.0
+          },
+          "reasons": {
+            "budget": 1,
+            "change": 8,
+            "initial": 1,
+            "staleness": 4
+          },
+          "updates": 14
+        },
+        {
+          "bytes": 861,
+          "kind": "gravity",
+          "max_abs_error": 4.03226,
+          "max_pct_error": 4.092909,
+          "mean_abs_error": 0.880621,
+          "mean_pct_error": 0.876777,
+          "messages": 7,
+          "name": "gravity-minimal",
+          "params": {
+            "max_rate_per_min": 1.0,
+            "max_staleness_s": 60.0,
+            "min_change_pct": 2.0,
+            "priority": 1.0
+          },
+          "reasons": {
+            "budget": 2,
+            "initial": 1,
+            "staleness": 3
+          },
+          "updates": 6
+        }
+      ]
+    },
+    "step": {
+      "strategies": [
+        {
+          "bytes": 42452,
+          "kind": "polling",
+          "max_abs_error": 14.179131,
+          "max_pct_error": 22.724896,
+          "mean_abs_error": 0.060989,
+          "mean_pct_error": 0.097946,
+          "messages": 602,
+          "name": "poll-1s",
+          "params": {
+            "interval_s": 1.0
+          },
+          "reasons": {
+            "poll": 301
+          },
+          "updates": 301
+        },
+        {
+          "bytes": 8604,
+          "kind": "polling",
+          "max_abs_error": 14.179131,
+          "max_pct_error": 22.724896,
+          "mean_abs_error": 0.412975,
+          "mean_pct_error": 0.641541,
+          "messages": 122,
+          "name": "poll-5s",
+          "params": {
+            "interval_s": 5.0
+          },
+          "reasons": {
+            "poll": 61
+          },
+          "updates": 61
+        },
+        {
+          "bytes": 4371,
+          "kind": "polling",
+          "max_abs_error": 14.179131,
+          "max_pct_error": 22.724896,
+          "mean_abs_error": 0.783287,
+          "mean_pct_error": 1.165968,
+          "messages": 62,
+          "name": "poll-10s",
+          "params": {
+            "interval_s": 10.0
+          },
+          "reasons": {
+            "poll": 31
+          },
+          "updates": 31
+        },
+        {
+          "bytes": 1549,
+          "kind": "polling",
+          "max_abs_error": 14.179131,
+          "max_pct_error": 22.724896,
+          "mean_abs_error": 2.868192,
+          "mean_pct_error": 4.317104,
+          "messages": 22,
+          "name": "poll-30s",
+          "params": {
+            "interval_s": 30.0
+          },
+          "reasons": {
+            "poll": 11
+          },
+          "updates": 11
+        },
+        {
+          "bytes": 689,
+          "kind": "push",
+          "max_abs_error": 0.0,
+          "max_pct_error": 0.0,
+          "mean_abs_error": 0.0,
+          "mean_pct_error": 0.0,
+          "messages": 7,
+          "name": "naive-push",
+          "params": {},
+          "reasons": {
+            "change": 5,
+            "initial": 1
+          },
+          "updates": 6
+        },
+        {
+          "bytes": 7391,
+          "kind": "gravity",
+          "max_abs_error": 0.0,
+          "max_pct_error": 0.0,
+          "mean_abs_error": 0.0,
+          "mean_pct_error": 0.0,
+          "messages": 63,
+          "name": "gravity-tight",
+          "params": {
+            "max_rate_per_min": 60.0,
+            "max_staleness_s": 5.0,
+            "min_change_pct": 0.1,
+            "priority": 1.0
+          },
+          "reasons": {
+            "change": 5,
+            "initial": 1,
+            "staleness": 56
+          },
+          "updates": 62
+        },
+        {
+          "bytes": 2659,
+          "kind": "gravity",
+          "max_abs_error": 0.0,
+          "max_pct_error": 0.0,
+          "mean_abs_error": 0.0,
+          "mean_pct_error": 0.0,
+          "messages": 22,
+          "name": "gravity-balanced",
+          "params": {
+            "max_rate_per_min": 12.0,
+            "max_staleness_s": 15.0,
+            "min_change_pct": 0.5,
+            "priority": 1.0
+          },
+          "reasons": {
+            "change": 5,
+            "initial": 1,
+            "staleness": 15
+          },
+          "updates": 21
+        },
+        {
+          "bytes": 1668,
+          "kind": "gravity",
+          "max_abs_error": 10.175767,
+          "max_pct_error": 19.486737,
+          "mean_abs_error": 0.359496,
+          "mean_pct_error": 0.49195,
+          "messages": 14,
+          "name": "gravity-frugal",
+          "params": {
+            "max_rate_per_min": 4.0,
+            "max_staleness_s": 30.0,
+            "min_change_pct": 1.0,
+            "priority": 1.0
+          },
+          "reasons": {
+            "budget": 3,
+            "change": 2,
+            "initial": 1,
+            "staleness": 7
+          },
+          "updates": 13
+        },
+        {
+          "bytes": 849,
+          "kind": "gravity",
+          "max_abs_error": 14.179131,
+          "max_pct_error": 22.724896,
+          "mean_abs_error": 4.623751,
+          "mean_pct_error": 7.138186,
+          "messages": 7,
+          "name": "gravity-minimal",
+          "params": {
+            "max_rate_per_min": 1.0,
+            "max_staleness_s": 60.0,
+            "min_change_pct": 2.0,
+            "priority": 1.0
+          },
+          "reasons": {
+            "budget": 5,
+            "initial": 1
+          },
+          "updates": 6
+        }
+      ]
+    }
+  }
+}
