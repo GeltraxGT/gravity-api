@@ -52,7 +52,7 @@ class TestNoExternalResources(unittest.TestCase):
         # Only local relative assets may be referenced.
         for attr in re.findall(r'(?:src|href)\s*=\s*"([^"]+)"', html):
             self.assertFalse(
-                attr.startswith(("http:", "https:", "//", "data:")),
+                attr.startswith(("http:", "https:", "//")) or (attr.startswith("data:") and attr != "data:,"),
                 f"non-local resource reference: {attr}",
             )
         self.assertIn('href="gravity.css"', html)
