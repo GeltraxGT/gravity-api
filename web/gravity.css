@@ -1,0 +1,146 @@
+/* Gravity API demo — no external resources, system fonts only. */
+
+:root {
+  --bg: #0b1020;
+  --surface: #131a30;
+  --surface-2: #1a2340;
+  --text: #e8ecf8;
+  --muted: #a7b0cc;
+  --accent: #f2b04a;
+  --accent-2: #6fd3e7;
+  --accent-3: #b49ae0;
+  --border: #2a3557;
+  --focus: #ffd479;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+}
+
+.site-header, main, footer {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+}
+
+h1 { font-size: 2.4rem; margin: 1rem 0 0.25rem; letter-spacing: -0.02em; }
+h2 { margin-top: 1.5rem; }
+h3 { margin-top: 1.75rem; }
+
+.tagline { color: var(--muted); font-size: 1.1rem; max-width: 44rem; }
+
+.sim-badge {
+  display: inline-block;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+a { color: var(--accent-2); }
+a:focus-visible, button:focus-visible, input:focus-visible, canvas:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+#loading {
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+#stage-wrap {
+  background: radial-gradient(ellipse at 50% 40%, var(--surface-2), var(--surface) 75%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+#stage { display: block; width: 100%; height: auto; }
+
+.controls {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 0.5rem 1.25rem 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.control { margin: 1rem 0; }
+.control label { display: block; font-weight: 600; }
+.control output { color: var(--accent); font-variant-numeric: tabular-nums; }
+.control input[type="range"] { width: 100%; min-height: 2rem; accent-color: var(--accent); }
+.help { color: var(--muted); margin: 0.15rem 0 0; font-size: 0.92rem; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+button {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.55rem 1rem;
+  font: inherit;
+  cursor: pointer;
+  min-height: 2.75rem;
+}
+button:hover { border-color: var(--accent); }
+button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+caption { text-align: left; color: var(--muted); padding: 0.4rem 0; }
+th, td { padding: 0.6rem 0.9rem; text-align: left; border-top: 1px solid var(--border); }
+thead th { border-top: none; color: var(--muted); font-weight: 600; }
+td output { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.15rem; }
+#count-gravity { color: var(--accent); }
+
+#topic-list { list-style: none; padding: 0; display: grid; gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+#topic-list li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  font-variant-numeric: tabular-nums;
+}
+#topic-list .topic-name { font-weight: 700; }
+#topic-list .topic-meta { color: var(--muted); font-size: 0.92rem; }
+
+code {
+  background: var(--surface-2);
+  border-radius: 6px;
+  padding: 0.05rem 0.35rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+.honest { color: var(--muted); }
+footer { color: var(--muted); border-top: 1px solid var(--border); margin-top: 2rem; }
+
+/* Respect reduced motion: no CSS animation exists to disable, but keep
+   transitions off and let gravity.js freeze orbital motion (it checks
+   the same media query). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
